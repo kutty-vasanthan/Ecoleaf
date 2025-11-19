@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natural Products – Pure, Organic &amp; Sustainable Living</title>
+  <style>
+    /* --------- GLOBAL STYLES --------- */
+    :root {
+      --primary: #2f855a;          /* deep green */
+      --primary-light: #48bb78;    /* lighter green */
+      --accent: #f6ad55;           /* warm earthy orange */
+      --bg: #f7faf7;               /* very light green/white */
+      --text: #234e52;             /* dark teal/green */
+      --card-bg: #ffffff;
+      --border-radius: 16px;
+      --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    section {
+      padding: 64px 16px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* --------- HEADER & NAVBAR --------- */
+    header {
+      position: sticky;       /* STICKY NAVBAR */
+      top: 0;
+      z-index: 1000;
+      background: rgba(247, 250, 247, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 6px 4px;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile nav (simple) */
+    @media (max-width: 720px) {
+      .nav {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    }
+
+    /* --------- HERO SECTION --------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      min-height: 70vh;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .hero-text p {
+      margin-bottom: 24px;
+      max-width: 480px;
+    }
+
+    .tagline {
+      color: var(--primary);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(47, 133, 90, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(47, 133, 90, 0.35);
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-image {
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.8s ease;
+      filter: saturate(1.1);
+    }
+
+    .hero-image-wrapper::after {
+      /* soft gradient overlay */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.06),
+        rgba(72, 187, 120, 0.18)
+      );
+    }
+
+    .hero-image-wrapper:hover .hero-image {
+      transform: scale(1.06);
+    }
+
+    /* Simple fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeInUp 0.8s forwards;
+    }
+
+    .fade-in.delay-1 {
+      animation-delay: 0.2s;
+    }
+    .fade-in.delay-2 {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+      }
+    }
+
+    /* --------- PRODUCTS SECTION --------- */
+    .section-title {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 1.8rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      font-size: 0.98rem;
+      color: #4a5568;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    .card img {
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: #4a5568;
+      flex: 1;
+    }
+
+    .price {
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    .btn-outline {
+      margin-top: 8px;
+      align-self: flex-start;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* --------- BENEFITS SECTION --------- */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .benefit-card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 18px 16px 20px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card::before {
+      content: "";
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      background: rgba(72, 187, 120, 0.08);
+      top: -20px;
+      right: -10px;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .benefit-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(47, 133, 90, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .benefit-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .benefit-text {
+      font-size: 0.9rem;
+      color: #4a5568;
+    }
+
+    /* --------- ABOUT SECTION --------- */
+    .about {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-badge {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .about p {
+      font-size: 0.96rem;
+      color: #4a5568;
+      margin-bottom: 12px;
+    }
+
+    .mission {
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      background: rgba(72, 187, 120, 0.07);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .about-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .about-tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #2d3748;
+    }
+
+    .about-visual {
+      border-radius: var(--border-radius);
+      padding: 24px 20px;
+      background: radial-gradient(
+          circle at top left,
+          rgba(72, 187, 120, 0.18),
+          transparent 60%
+        ),
+        #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-stat {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .about-stat-label {
+      font-size: 0.9rem;
+      color: #4a5568;
+    }
+
+    @media (max-width: 800px) {
+      .about {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --------- CONTACT SECTION --------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    form {
+      background: var(--card-bg);
+      padding: 24px 20px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e0;
+      font-size: 0.9rem;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 40px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #fdfdfd;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.25);
+    }
+
+    textarea {
+      min-height: 90px;
+    }
+
+    .contact-info {
+      font-size: 0.93rem;
+      color: #4a5568;
+    }
+
+    .contact-info p {
+      margin-bottom: 8px;
+    }
+
+    .contact-highlight {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(246, 173, 85, 0.08);
+      border-left: 4px solid var(--accent);
+      font-size: 0.86rem;
+    }
+
+    /* --------- FOOTER --------- */
+    footer {
+      padding: 18px 16px 24px;
+      background: #1a202c;
+      color: #e2e8f0;
+      font-size: 0.85rem;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(226, 232, 240, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(226, 232, 240, 0.2);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .social-icon span {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR (STICKY) ===== -->
+  <header>
+    <nav class="nav">
+      <div class="logo">Eco<span>Leaf</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <main id="home">
+    <section class="container hero">
+      <div class="hero-text fade-in">
+        <div class="tagline">Pure • Organic • Sustainable</div>
+        <h1>Embrace the Beauty of Nature</h1>
+        <p>
+          Discover handpicked natural products crafted from herbs, botanicals,
+          and plant-based ingredients to nourish your skin, body, and soul.
+        </p>
+        <a href="#products" class="btn-primary">Explore Products</a>
+      </div>
+      <div class="hero-image-wrapper fade-in delay-1" aria-hidden="true">
+        <!-- You can replace this placeholder with your own image URL -->
+        <img
+          class="hero-image"
+          src="https://images.pexels.com/photos/3738341/pexels-photo-3738341.jpeg?auto=compress&cs=tinysrgb&w=1200"
+          alt="Fresh green leaves and natural spa products"
+        />
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTS SECTION ===== -->
+    <section id="products">
+      <div class="container">
+        <h2 class="section-title">Our Natural Products</h2>
+        <p class="section-subtitle">
+          From aromatic herbs to nourishing oils, each product is thoughtfully
+          selected to support a cleaner, greener lifestyle.
+        </p>
+
+        <div class="product-grid fade-in delay-1">
+          <!-- Product 1 -->
+          <article class="card">
+            <img
+              src="https://images.pexels.com/photos/3738344/pexels-photo-3738344.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Glass bottle of organic essential oil"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Organic Lavender Oil</h3>
+              <p class="card-text">
+                100% pure essential oil for calming aromatherapy, relaxation,
+                and restful sleep.
+              </p>
+              <div class="price">$18.00</div>
+              <button class="btn-outline">Learn More</button>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="card">
+            <img
+              src="https://images.pexels.com/photos/3738345/pexels-photo-3738345.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Handmade herbal soap bars"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Herbal Handmade Soaps</h3>
+              <p class="card-text">
+                Cold-processed soaps enriched with neem, turmeric, and aloe
+                vera for soft, radiant skin.
+              </p>
+              <div class="price">$7.50</div>
+              <button class="btn-outline">Learn More</button>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="card">
+            <img
+              src="https://images.pexels.com/photos/3738768/pexels-photo-3738768.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Bowls of dried herbs and tea leaves"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Herbal Infusion Mix</h3>
+              <p class="card-text">
+                A soothing blend of chamomile, mint, and lemongrass to support
+                digestion and relaxation.
+              </p>
+              <div class="price">$12.00</div>
+              <button class="btn-outline">Learn More</button>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="card">
+            <img
+              src="https://images.pexels.com/photos/3738730/pexels-photo-3738730.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Eco-friendly cosmetic jars and plants"
+            />
+            <div class="card-body">
+              <h3 class="card-title">Eco-Friendly Face Cream</h3>
+              <p class="card-text">
+                Plant-based moisturizer with jojoba, shea butter, and green tea
+                extracts in reusable packaging.
+              </p>
+              <div class="price">$24.00</div>
+              <button class="btn-outline">Learn More</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BENEFITS SECTION ===== -->
+    <section id="benefits">
+      <div class="container">
+        <h2 class="section-title">Why Choose Natural Products?</h2>
+        <p class="section-subtitle">
+          Thoughtfully crafted solutions that are kind to your skin, gentle on
+          the planet, and full of plant-powered goodness.
+        </p>
+
+        <div class="benefits-grid fade-in delay-1">
+          <!-- Benefit 1 -->
+          <div class="benefit-card">
+            <div class="benefit-icon">🌿</div>
+            <h3 class="benefit-title">Chemical-Free</h3>
+            <p class="benefit-text">
+              Free from harsh synthetics, parabens, and toxins. Experience the
+              purity of ingredients found in nature.
+            </p>
+          </div>
+
+          <!-- Benefit 2 -->
+          <div class="benefit-card">
+            <div class="benefit-icon">🌍</div>
+            <h3 class="benefit-title">Eco-Friendly</h3>
+            <p class="benefit-text">
+              Sustainably sourced botanicals with recyclable or reusable
+              packaging to reduce environmental impact.
+            </p>
+          </div>
+
+          <!-- Benefit 3 -->
+          <div class="benefit-card">
+            <div class="benefit-icon">💧</div>
+            <h3 class="benefit-title">Skin-Safe</h3>
+            <p class="benefit-text">
+              Gentle formulas designed for all skin types, including sensitive
+              skin, with dermatologist-friendly ingredients.
+            </p>
+          </div>
+
+          <!-- Benefit 4 -->
+          <div class="benefit-card">
+            <div class="benefit-icon">♻️</div>
+            <h3 class="benefit-title">Sustainable Living</h3>
+            <p class="benefit-text">
+              Support local artisans and ethical farms while nurturing a
+              conscious, low-waste lifestyle.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about">
+      <div class="container about">
+        <div class="fade-in">
+          <div class="about-badge">About EcoLeaf Naturals</div>
+          <h2>Inspired by Nature, Crafted with Care</h2>
+          <p>
+            EcoLeaf was born from a simple belief: what we put on our bodies
+            should be as pure as what we put into them. We partner with small
+            farms and artisans who share our passion for organic, cruelty-free
+            ingredients.
+          </p>
+          <p>
+            From seed to shelf, we focus on transparency, traceability, and
+            traditional methods that respect the earth.
+          </p>
+          <div class="mission">
+            <strong>Our Mission:</strong> To make natural, plant-based self-care
+            accessible to everyone while protecting the ecosystems that sustain
+            us.
+          </div>
+          <div class="about-highlight">
+            <span class="about-tag">100% Natural</span>
+            <span class="about-tag">Cruelty-Free</span>
+            <span class="about-tag">Small Batch</span>
+            <span class="about-tag">Fair Trade</span>
+          </div>
+        </div>
+
+        <div class="about-visual fade-in delay-1">
+          <div class="about-stat">95%</div>
+          <div class="about-stat-label">
+            of our ingredients are certified organic and ethically sourced.
+          </div>
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0;" />
+          <p style="font-size:0.9rem;color:#4a5568;">
+            Every order is packed in recyclable, plastic-free materials and
+            shipped with carbon-conscious partners whenever possible.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">
+          Have questions about our products, ingredients, or sustainable
+          practices? We’d love to hear from you.
+        </p>
+
+        <div class="contact-grid fade-in delay-1">
+          <!-- Contact Form -->
+          <form action="#" method="post">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Enter your name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="How can we help you?"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top:8px;">
+              Send Message
+            </button>
+          </form>
+
+          <!-- Contact Info Panel -->
+          <div class="contact-info">
+            <p>
+              Email us at
+              <strong>hello@ecoleafnaturals.com</strong> or fill out the form,
+              and our team will respond within 1–2 business days.
+            </p>
+            <p>
+              We’re happy to recommend products based on your skin type, wellness
+              goals, and sustainability preferences.
+            </p>
+            <div class="contact-highlight">
+              Tip: For faster support, mention any allergies or sensitivities so
+              we can guide you to the safest options for your skin and home.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-content">
+      <div>© 2025 EcoLeaf Naturals. All rights reserved.</div>
+      <div class="social-icons">
+        <a href="#" class="social-icon" aria-label="Visit our Facebook">
+          <span>f</span>
+        </a>
+        <a href="#" class="social-icon" aria-label="Visit our Instagram">
+          <span>ig</span>
+        </a>
+        <a href="#" class="social-icon" aria-label="Visit our Twitter">
+          <span>x</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
